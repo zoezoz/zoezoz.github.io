@@ -1,1 +1,498 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resident Evil Requiem | Archives</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: #e8e4e4;
+    font-family: 'Roboto', sans-serif;
+}
+
+:root {
+    --red: #a21f2b;
+    --dark-red: #4b1017;
+    --white: #e8e4e4;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,5,5,0.94);
+    border-bottom: 1px solid #42171c;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav a {
+    text-decoration: none;
+    color: #aaa;
+    margin-left: 25px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #d42e3c;
+}
+
+.hero {
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    position: relative;
+    background:
+      linear-gradient(90deg, #080808 5%, rgba(8,8,8,.85) 40%, transparent 100%),
+      linear-gradient(0deg, #080808 0%, transparent 35%),
+      url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85')
+      center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1.5s ease;
+}
+
+.eyebrow {
+    color: #c02a38;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(45px, 8vw, 100px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #a51f2b;
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 25px 0 35px;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 1px solid #a51f2b;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #a51f2b;
+    box-shadow: 0 0 25px #a51f2b66;
+}
+
+section {
+    padding: 110px 10%;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 55px;
+}
+
+.line {
+    width: 65px;
+    height: 2px;
+    background: #a51f2b;
+    margin-bottom: 25px;
+}
+
+.characters {
+    background: #0b0b0b;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.character-card {
+    position: relative;
+    min-height: 480px;
+    overflow: hidden;
+    background: #151515;
+    border: 1px solid #292020;
+    transition: .4s;
+}
+
+.character-card:hover {
+    border-color: #a51f2b;
+    transform: translateY(-7px);
+    box-shadow: 0 10px 35px #8e172333;
+}
+
+.character-card img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: grayscale(35%) brightness(.75);
+    transition: .5s;
+}
+
+.character-card:hover img {
+    filter: grayscale(0%) brightness(.95);
+    transform: scale(1.04);
+}
+
+.character-info {
+    padding: 25px;
+    position: relative;
+    background: #111;
+}
+
+.character-info h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.role {
+    color: #bd2936;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.character-info p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.character-info .number {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    color: #4c2428;
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+}
+
+.about {
+    background:
+      linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.95)),
+      url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=80')
+      center/cover fixed;
+    text-align: center;
+}
+
+.about-text {
+    max-width: 700px;
+    margin: auto;
+    color: #aaa;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.about h2 {
+    margin-bottom: 25px;
+}
+
+footer {
+    padding: 35px 10%;
+    text-align: center;
+    background: #050505;
+    border-top: 1px solid #351519;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+footer span {
+    color: #a51f2b;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 700px) {
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 9px;
+    }
+
+    .hero {
+        padding: 0 7%;
+        background-position: 65% center;
+    }
+
+    section {
+        padding: 80px 7%;
+    }
+
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .character-card {
+        min-height: 430px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RESIDENT <span>EVIL</span></div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#characters">CHARACTERS</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">CAPCOM PRESENTS · SURVIVAL HORROR</div>
+
+        <h1>
+            RESIDENT EVIL
+            <span>REQUIEM</span>
+        </h1>
+
+        <p>
+            Every nightmare has a beginning.
+            Every secret has a price.
+            Return to the darkness and discover
+            the truth hidden beneath the ruins.
+        </p>
+
+        <a href="#characters" class="btn">
+            EXPLORE THE CHARACTERS →
+        </a>
+    </div>
+</div>
+
+<!-- CHARACTERS -->
+
+<section class="characters" id="characters">
+
+    <div class="line"></div>
+
+    <h2 class="section-title">CHARACTER DATABASE</h2>
+
+    <p class="section-subtitle">
+        CLASSIFIED FILES · REQUIEM ARCHIVES
+    </p>
+
+    <div class="character-grid">
+
+        <!-- GRACE -->
+
+        <div class="character-card">
+            <img
+            src="https://residentevil.fandom.com/wiki/Special:FilePath/Grace_Main.png"
+            alt="Grace Ashcroft">
+
+            <div class="character-info">
+                <span class="number">01</span>
+
+                <h3>Grace Ashcroft</h3>
+
+                <div class="role">FBI INTELLIGENCE ANALYST</div>
+
+                <p>
+                    An introverted FBI intelligence analyst
+                    with exceptional deductive abilities.
+                    Haunted by her mother's tragic death,
+                    Grace must investigate a mysterious
+                    series of deaths connected to her past.
+                </p>
+            </div>
+        </div>
+
+        <!-- LEON -->
+
+        <div class="character-card">
+            <img
+            src="https://residentevil.fandom.com/wiki/Special:FilePath/Leon_S._Kennedy_RE4R.png"
+            alt="Leon S. Kennedy">
+
+            <div class="character-info">
+                <span class="number">02</span>
+
+                <h3>Leon S. Kennedy</h3>
+
+                <div class="role">DSO SPECIAL AGENT</div>
+
+                <p>
+                    A survivor of the Raccoon City incident
+                    and an experienced government agent.
+                    Leon has spent years fighting bioterrorism.
+                    Now, another nightmare brings him back
+                    to the place where it all began.
+                </p>
+            </div>
+        </div>
+
+        <!-- ALYSSA -->
+
+        <div class="character-card">
+            <img
+            src="https://residentevil.fandom.com/wiki/Special:FilePath/Alyssa_Ashcroft.png"
+            alt="Alyssa Ashcroft">
+
+            <div class="character-info">
+                <span class="number">03</span>
+
+                <h3>Alyssa Ashcroft</h3>
+
+                <div class="role">INVESTIGATIVE JOURNALIST</div>
+
+                <p>
+                    A determined journalist and survivor
+                    of the Raccoon City incident.
+                    Grace's mother spent years investigating
+                    Umbrella and searching for the truth
+                    behind its dark secrets.
+                </p>
+            </div>
+        </div>
+
+        <!-- VICTOR -->
+
+        <div class="character-card">
+            <img
+            src="https://residentevil.fandom.com/wiki/Special:FilePath/Victor_Gideon.png"
+            alt="Victor Gideon">
+
+            <div class="character-info">
+                <span class="number">04</span>
+
+                <h3>Victor Gideon</h3>
+
+                <div class="role">FORMER UMBRELLA RESEARCHER</div>
+
+                <p>
+                    A mysterious former Umbrella researcher
+                    connected to the horrifying events
+                    surrounding Grace and the secret
+                    known as Elpis.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="line" style="margin: auto auto 25px;"></div>
+
+    <h2 class="section-title">
+        THE NIGHTMARE CONTINUES
+    </h2>
+
+    <p class="section-subtitle">
+        THERE IS NO ESCAPE FROM THE PAST
+    </p>
+
+    <p class="about-text">
+        Resident Evil Requiem brings players back
+        into a world of biological horrors, forgotten
+        experiments and buried secrets.
+
+        <br><br>
+
+        Two different perspectives.
+        Two different battles for survival.
+        One terrifying truth waiting to be uncovered.
+
+        <br><br>
+
+        <span style="color:#a51f2b;">
+            YOUR NIGHTMARE BEGINS HERE.
+        </span>
+    </p>
+
+</section>
+
+<footer>
+    <p>RESIDENT EVIL REQUIEM FAN PAGE</p>
+    <p>UNOFFICIAL FAN-MADE WEBSITE · NOT AFFILIATED WITH CAPCOM</p>
+    <p>© 2026 <span>REQUIEM ARCHIVES</span></p>
+</footer>
+
+</body>
+</html>
+
